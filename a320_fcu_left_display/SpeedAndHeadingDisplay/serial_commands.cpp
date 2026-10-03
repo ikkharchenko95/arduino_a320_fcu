@@ -31,20 +31,40 @@ void parseCommand(String command) {
   }
 
   if (command.startsWith("SPD:")) {
-    currentSpeed = command.substring(4).toInt();
+    vnav.dataMode = VNavMode::SPD;
+    vnav.currentSpeed = command.substring(4).toFloat();
   } 
+  else if (command.startsWith("MACH:")) {
+    vnav.dataMode = VNavMode::MACH;
+    vnav.currentSpeed = command.substring(5).toFloat();
+  } 
+  else if (command.startsWith("VNAV_DATA_MODE:")) {
+    String stateStr = command.substring(15);
+    if (stateStr == "SPD") { vnav.dataMode = VNavMode::SPD; }
+    else if (stateStr == "MACH") { vnav.dataMode = VNavMode::MACH; }
+  }
+  else if (command.startsWith("VNAV_CONTROL_MODE:")) {
+    String stateStr = command.substring(18);
+    if (stateStr == "MANAGED") { vnav.controlMode = ControlMode::MANAGED; }
+    else if (stateStr == "MANUAL") { vnav.controlMode = ControlMode::MANUAL; }
+  }
   else if (command.startsWith("HDG:")) {
-    currentHeading = command.substring(4).toInt();
+    lnav.dataMode = LNavMode::HDG;
+    lnav.currentHeading = command.substring(4).toInt();
   }
-  else if (command.startsWith("SPD_MANAGED:")) {
-    String stateStr = command.substring(12);
-    if (stateStr == "MANAGED") spdState = SpdState::MANAGED_SPD;
-    else if (stateStr == "MANUAL_SPD") spdState = SpdState::MANUAL_SPD;
+  else if (command.startsWith("TRK:")) {
+    lnav.dataMode = LNavMode::TRK;
+    lnav.currentHeading = command.substring(4).toInt();
   }
-  else if (command.startsWith("HDG_MANAGED:")) {
-    String stateStr = command.substring(12);
-    if (stateStr == "MANAGED") hdgState = HdgState::MANAGED_HDG;
-    else if (stateStr == "MANUAL_HDG") hdgState = HdgState::MANUAL_HDG;
+  else if (command.startsWith("LNAV_DATA_MODE:")) {
+    String stateStr = command.substring(15);
+    if (stateStr == "HDG") { lnav.dataMode = LNavMode::HDG; }
+    else if (stateStr == "TRK") { lnav.dataMode = LNavMode::TRK; }
+  }
+  else if (command.startsWith("LNAV_CONTROL_MODE:")) {
+    String stateStr = command.substring(18);
+    if (stateStr == "MANAGED") { lnav.controlMode = ControlMode::MANAGED; }
+    else if (stateStr == "MANUAL") { lnav.controlMode = ControlMode::MANUAL; }
   }
 }
 

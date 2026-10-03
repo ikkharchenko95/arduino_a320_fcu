@@ -14,20 +14,35 @@
 #define COMMAND_PREFIX "FCU_DISPLAY:1:"
 #define PING_COMMAND "FCU_DISPLAY:1:PING:PONG"
 
-enum SpdState {
-    MANUAL_SPD,
-    MANAGED_SPD
+enum ControlMode {
+    MANUAL,
+    MANAGED    
 };
 
-enum HdgState {
-    MANUAL_HDG,
-    MANAGED_HDG
+enum VNavMode {
+    SPD,
+    MACH
 };
 
-extern int currentSpeed;
-extern int currentHeading;
-extern SpdState spdState;
-extern HdgState hdgState;
+struct VNav {
+    float currentSpeed;
+    VNavMode dataMode;
+    ControlMode controlMode;
+};
+
+enum LNavMode {
+    HDG,
+    TRK
+};
+
+struct LNav {
+    int currentHeading;
+    LNavMode dataMode;
+    ControlMode controlMode;
+};
+
+extern VNav vnav;
+extern LNav lnav;
 
 // Methods for display
 void initDisplay();

@@ -4,9 +4,9 @@
 #include <Arduino.h>
 #include <U8g2lib.h>
 
-// Конфигурация пинов
-#define CLK_PIN     18  // SCL
-#define MOSI_PIN    23  // SDA
+// Конфигурация пинов (Аппаратный VSPI на ESP32)
+#define CLK_PIN     18  // SCL (Hardware VSPI)
+#define MOSI_PIN    23  // SDA (Hardware VSPI)
 #define DC_PIN      17  // DC
 #define RESET_PIN   16  // RES
 #define CS_PIN      26  // CS
@@ -34,11 +34,11 @@ enum VerticalMode {
 extern SpeedMode currentSpeedMode;
 extern HdgMode currentHdgMode;
 extern VerticalMode currentVerticalMode;
+extern bool isDisplayDirty; // Флаг: изменились ли данные
 
 // Methods for display
 void initDisplay();
 void updateDisplay();
-bool debounceDisplayFramebuffer();
 
 // Methods for serial port
 void initSerial();
